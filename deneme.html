@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FenLab - Deneme Çöz</title>
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--bg:#0f1630;--panel:#141c42;--line:#2a3570;--ink:#fff;--mut:#a9b4dc;--mat:#2f6bff;--fen:#16b364;--tr:#ef3b4f;--sos:#f7861e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#1d2a63 0,transparent 60%),radial-gradient(900px 500px at 110% 10%,#123c4a 0,transparent 55%),var(--bg);color:var(--ink);font-family:Segoe UI,Arial,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(15,22,48,.85);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px);flex-wrap:wrap}
+header img{width:44px;height:44px;border-radius:12px}header h1{margin:0;font-size:22px}header .sub{color:var(--mut);font-size:14px}
+.chips{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.chip{border:2px solid transparent;background:#1b2552;color:#dfe5ff;border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}.chip.on{background:#fff;color:#0f1630}.chip kbd{opacity:.55;font-size:12px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer;color:#fff;background:#24306a}
+.btn.q{background:linear-gradient(135deg,#ffb020,#ff6a3d);color:#1a1200}.btn.q.on{box-shadow:0 0 0 3px #fff inset}
+.btn:disabled{opacity:.5;cursor:default}
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;padding:18px 22px;max-width:1500px;margin:0 auto}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+#drop{border:2px dashed #3a4a95;border-radius:22px;padding:60px 24px;text-align:center;background:rgba(20,28,66,.6);cursor:pointer}
+#drop.hot{border-color:#fff;background:rgba(47,107,255,.15)}#drop h2{margin:0 0 8px;font-size:26px}#drop p{color:var(--mut);margin:6px 0}
+#pages{display:flex;flex-direction:column;gap:18px;align-items:center}
+.page{position:relative;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.45);touch-action:pan-y}
+.page canvas{display:block;width:100%;height:auto;border-radius:6px}
+.page.sel{cursor:crosshair;touch-action:none}
+.zone{position:absolute;border:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border-radius:10px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent),0 0 24px color-mix(in srgb,var(--c) 45%,transparent)}
+.zone b{position:absolute;top:-14px;left:10px;background:var(--c);color:#fff;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.zone.draft{border-style:dashed;box-shadow:none}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#0f1630;font-weight:700;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none;z-index:30}
+aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;border-left:6px solid var(--c)}
+.card h3{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.card img{width:100%;border-radius:10px;background:#fff;display:block}
+.card .row{display:flex;gap:8px;margin-top:10px}.card .row .btn{flex:1;padding:9px 10px;font-size:14px}
+.card .ipucu{background:color-mix(in srgb,var(--c) 70%,#000 0%)}
+.card .ans{white-space:pre-wrap;line-height:1.55;margin-top:10px;font-size:15px;background:#0f1738;border-radius:12px;padding:12px;display:none}
+.card .x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:20px}
+.note{color:var(--mut);font-size:13px;line-height:1.5}
+.empty{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;line-height:1.6}
+.empty kbd{background:#24306a;border-radius:6px;padding:1px 7px}
+a{color:#9db0ff}
+</style></head>
+<body>
+<header>
+  <img src="icon-192.png" alt="FenLab">
+  <div><h1>Deneme Çöz</h1><div class="sub">Denemeni yükle, çözemediğin soruyu seç, yapay zekâdan önce ipucu sonra çözüm al.</div></div>
+  <div class="chips" id="chips"></div>
+  <button class="btn q" id="qbtn" disabled title="Q">Q · Soru seç</button>
+</header>
+<main>
+  <section>
+    <div id="drop"><h2>Deneme PDF'ini buraya bırak</h2><p>ya da tıklayıp seç</p><p class="note">PDF bilgisayarından çıkmaz; yalnızca seçip "İpucu al" ya da "Çözümü gör" dediğin sorunun görüntüsü gönderilir.</p><input type="file" id="file" accept="application/pdf" hidden></div>
+    <div id="pages"></div>
+  </section>
+  <aside id="side">
+    <div class="empty" id="empty"><b>Nasıl kullanılır?</b><br>1. PDF'i yükle.<br>2. Dersi seç: <kbd>1</kbd> Matematik, <kbd>2</kbd> Fen, <kbd>3</kbd> Türkçe, <kbd>4</kbd> Sosyal.<br>3. <kbd>Q</kbd> tuşuna bas, soruyu fareyle (ya da parmağınla) çerçeve içine al.<br>4. Önce <b>İpucu al</b>; olmazsa <b>Çözümü gör</b>.<br><span class="note">Yapay zekâ da yanılabilir: çözümü kontrol et, anlamadığın adımı öğretmenine sor. <span id="left"></span></span></div>
+  </aside>
+</main>
+<div id="hint">Soruyu çerçeve içine al · Esc: vazgeç</div>
+<script type="module">
+// The AI server (Tools/ai_worker in the FenLab repo). Empty until it is deployed: the page still works, the buttons explain.
+const WORKER_URL = "";
+const SUBJ = [["mat", "Matematik", "--mat"], ["fen", "Fen", "--fen"], ["tr", "Türkçe", "--tr"], ["sos", "Sosyal", "--sos"]];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let subj = 1, selecting = false, count = 0;
+const $ = id => document.getElementById(id);
+
+// subject chips
+SUBJ.forEach((s, i) => { const b = document.createElement("button"); b.className = "chip" + (i === subj ? " on" : ""); b.innerHTML = `<i style="background:var(${s[2]})"></i>${s[1]} <kbd>${i + 1}</kbd>`; b.onclick = () => setSubj(i); $("chips").appendChild(b); });
+function setSubj(i) { subj = i; [...$("chips").children].forEach((c, k) => c.classList.toggle("on", k === i)); }
+
+// loading the PDF with PDF.js
+const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+$("drop").onclick = () => $("file").click();
+$("file").onchange = e => e.target.files[0] && load(e.target.files[0]);
+["dragover", "dragenter"].forEach(t => $("drop").addEventListener(t, e => { e.preventDefault(); $("drop").classList.add("hot"); }));
+["dragleave", "drop"].forEach(t => $("drop").addEventListener(t, e => { e.preventDefault(); $("drop").classList.remove("hot"); }));
+$("drop").addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (f && f.type === "application/pdf") load(f); });
+
+async function load(file) {
+  const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+  $("drop").style.display = "none"; $("pages").innerHTML = ""; $("qbtn").disabled = false;
+  const W = Math.min(900, $("pages").clientWidth || 900);
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p), v1 = page.getViewport({ scale: 1 }), scale = (W / v1.width) * 2;   // drawn at 2x for a sharp crop
+    const vp = page.getViewport({ scale }), wrap = document.createElement("div"), cv = document.createElement("canvas");
+    wrap.className = "page"; wrap.style.width = W + "px"; cv.width = vp.width; cv.height = vp.height;
+    wrap.appendChild(cv); $("pages").appendChild(wrap); hookPage(wrap, cv);
+    await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+  }
+}
+
+// Q: drag a zone on a page
+function setSel(on) { selecting = on; $("qbtn").classList.toggle("on", on); $("hint").style.display = on ? "block" : "none"; document.querySelectorAll(".page").forEach(p => p.classList.toggle("sel", on)); }
+$("qbtn").onclick = () => setSel(!selecting);
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "q" || e.key === "Q") { if (!$("qbtn").disabled) setSel(!selecting); }
+  else if (e.key === "Escape") setSel(false);
+  else if ("1234".includes(e.key)) setSubj(+e.key - 1);
+});
+function hookPage(wrap, cv) {
+  let start = null, draft = null;
+  const pos = e => { const r = wrap.getBoundingClientRect(); return [Math.max(0, Math.min(r.width, e.clientX - r.left)), Math.max(0, Math.min(r.height, e.clientY - r.top))]; };
+  wrap.addEventListener("pointerdown", e => {
+    if (!selecting) return; e.preventDefault(); wrap.setPointerCapture(e.pointerId); start = pos(e);
+    draft = document.createElement("div"); draft.className = "zone draft"; draft.style.setProperty("--c", css(SUBJ[subj][2])); wrap.appendChild(draft);
+  });
+  wrap.addEventListener("pointermove", e => { if (!start) return; const p = pos(e); Object.assign(draft.style, { left: Math.min(p[0], start[0]) + "px", top: Math.min(p[1], start[1]) + "px", width: Math.abs(p[0] - start[0]) + "px", height: Math.abs(p[1] - start[1]) + "px" }); });
+  wrap.addEventListener("pointerup", e => {
+    if (!start) return; const p = pos(e), r = [Math.min(p[0], start[0]), Math.min(p[1], start[1]), Math.abs(p[0] - start[0]), Math.abs(p[1] - start[1])]; start = null;
+    if (r[2] < 30 || r[3] < 20) { draft.remove(); return; }
+    draft.classList.remove("draft"); const n = ++count, s = SUBJ[subj]; draft.innerHTML = `<b>${s[1]} · ${n}</b>`;
+    addCard(n, s, crop(cv, wrap, r), draft); setSel(false);
+  });
+}
+function crop(cv, wrap, r) {
+  const k = cv.width / wrap.clientWidth, sx = r[0] * k, sy = r[1] * k, sw = r[2] * k, sh = r[3] * k, f = Math.min(1, 1400 / Math.max(sw, sh));
+  const out = document.createElement("canvas"); out.width = Math.round(sw * f); out.height = Math.round(sh * f);
+  const g = out.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, out.width, out.height); g.drawImage(cv, sx, sy, sw, sh, 0, 0, out.width, out.height);
+  return out.toDataURL("image/jpeg", 0.88);
+}
+
+// one card per selected question
+function addCard(n, s, img, zone) {
+  $("empty").style.display = "none";
+  const c = document.createElement("div"); c.className = "card"; c.style.setProperty("--c", css(s[2]));
+  c.innerHTML = `<h3><span>${s[1]} · Soru ${n}</span><button class="x" title="Sil">×</button></h3><img alt="Seçilen soru"><div class="row"><button class="btn ipucu">İpucu al</button><button class="btn cozum">Çözümü gör</button></div><div class="ans"></div>`;
+  c.querySelector("img").src = img;
+  c.querySelector(".x").onclick = () => { c.remove(); zone.remove(); if (!$("side").querySelector(".card")) $("empty").style.display = ""; };
+  c.querySelector(".ipucu").onclick = e => ask(c, img, s[0], "ipucu", e.target);
+  c.querySelector(".cozum").onclick = e => ask(c, img, s[0], "cozum", e.target);
+  $("side").prepend(c); zone.onclick = () => c.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+async function ask(card, img, subject, mode, btn) {
+  const out = card.querySelector(".ans"); out.style.display = "block";
+  if (!WORKER_URL) { out.textContent = "Yapay zekâ sunucusu henüz kurulmadı. Kurulunca bu düğme ipucu ve çözüm getirecek. (Kurulum: FenLab deposunda Tools/ai_worker/README.md)"; return; }
+  btn.disabled = true; const old = btn.textContent; btn.textContent = "Düşünüyor…";
+  try {
+    const r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: img, subject, mode }) });
+    const d = await r.json(); out.textContent = (mode === "ipucu" ? "İpucu\n\n" : "Çözüm\n\n") + (d.text || d.error || "Yanıt alınamadı.");
+    if (d.left !== undefined) $("left").textContent = `Bugün kalan soru hakkın: ${d.left}.`;
+  } catch { out.textContent = "Sunucuya ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene."; }
+  btn.disabled = false; btn.textContent = old;
+}
+</script>
+</body></html>
