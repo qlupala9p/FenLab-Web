@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FenLab girişi</title><link rel="icon" href="favicon.ico">
+<title>Fiola girişi</title><link rel="icon" href="favicon.ico">
     <style id="fenlab-shell">
       :root { --fen-bg: #0f1630; --fen-card: #141c4a; --fen-raised: #1c2660; --fen-tx: #eef1ff; --fen-tx2: #b9c6ff; --fen-mut: #8e9bd6;
         --fen-line: rgba(238,241,255,.12); --fen-acc: #35d9ff; --fen-go: #188a49; --fen-go-h: #1d9d54; --fen-ease: cubic-bezier(.22,1,.36,1);
@@ -37,7 +37,7 @@
     </style>
 <style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:var(--fen-bg)}
 .fen-card img{display:block;width:56px;height:56px;margin:0 auto 16px;border-radius:14px}</style></head>
-<body><main class="fen-card"><img src="icon-192.png" alt=""><h2>FenLab'e giriş</h2>
+<body><main class="fen-card"><img src="icon-192.png" alt=""><h2>Fiola'ya giriş</h2>
 <p id="msg" role="status" aria-live="polite">Google ile giriş yap. İlerlemen buluta kaydedilir, başka cihazda kaldığın yerden devam edersin.</p>
 <div class="fen-row"><button class="fen-btn" id="go" type="button">Google ile giriş yap</button></div>
 <p class="fen-small"><a href="legal.html">Gizlilik ve telif</a></p></main>
@@ -48,14 +48,14 @@ const auth = getAuth(initializeApp({ apiKey: "AIzaSyB6QqjuLW1gFZsKtAPVpiX9XAFQXp
 const q = new URLSearchParams(location.search);
 const port = q.get('port'), state = q.get('state') || '';
 const msg = document.getElementById('msg');
-if (!/^\d{2,5}$/.test(port || '')) { msg.textContent = 'Bu sayfa FenLab uygulamasından açılmalı.'; document.getElementById('go').style.display = 'none'; }
+if (!/^\d{2,5}$/.test(port || '')) { msg.textContent = 'Bu sayfa Fiola uygulamasından açılmalı.'; document.getElementById('go').style.display = 'none'; }
 const go = document.getElementById('go');
 go.onclick = async () => {
   go.disabled = true; go.textContent = 'Google penceresi açık...';
   try {
     const r = await signInWithPopup(auth, new GoogleAuthProvider()); const u = r.user;
     const data = { idToken: await u.getIdToken(), refreshToken: u.refreshToken, uid: u.uid, email: u.email || '', name: u.displayName || '', state };
-    msg.textContent = 'Giriş tamam, FenLab\'e dönülüyor...';
+    msg.textContent = 'Giriş tamam, Fiola\'ya dönülüyor...';
     location.href = 'http://127.0.0.1:' + port + '/cb?d=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(data)))));
   } catch (e) {
     const c = e.code || String(e);

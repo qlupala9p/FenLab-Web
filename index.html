@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>FenLab</title>
+    <title>Fiola</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
       <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -112,7 +112,7 @@
         lastFocus = document.activeElement;
         const d = document.createElement('div'); d.id = 'fen-auth-ov'; d.className = 'fen-overlay';
         d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'fen-auth-t');
-        d.innerHTML = '<div class="fen-card"><h2 id="fen-auth-t">FenLab hesabı</h2><p>Google ile giriş yaparsan ilerlemen buluta kaydedilir, başka cihazda kaldığın yerden devam edersin.</p>'
+        d.innerHTML = '<div class="fen-card"><h2 id="fen-auth-t">Fiola hesabı</h2><p>Google ile giriş yaparsan ilerlemen buluta kaydedilir, başka cihazda kaldığın yerden devam edersin.</p>'
           + '<div class="fen-row"><button class="fen-btn" id="fen-go" type="button">Google ile devam et</button><button class="fen-link" id="fen-no" type="button">Vazgeç</button></div>'
           + '<p class="fen-small"><a href="legal.html" target="_blank" rel="noopener">Gizlilik ve telif</a></p></div>';
         d.addEventListener('mousedown', (e) => { if (e.target === d) done({ error: 'cancelled' }); });
@@ -159,15 +159,15 @@
       })();
     </script>
   </head>
-  <body><div id="fen-rotate" role="alert"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><rect width="12" height="18" x="3" y="3" rx="2"/><path d="M21 15a6 6 0 0 1-6 6"/><path d="m17 17-2 4 4 1"/></svg></span><h2>Telefonu yatay çevir</h2><p style="margin:0">FenLab yatay ekranda çalışır. Ekran döndürme kilidi açıksa kapat.</p>
-</div></div><!--/fen-rotate--><div id="fen-error" class="fen-overlay" role="alertdialog" aria-modal="true" aria-labelledby="fen-err-t" aria-describedby="fen-err-p"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M8.5 2h7"/><path d="M12 13v3"/><path d="M12 19h.01"/></svg></span><h2 id="fen-err-t">FenLab açılamadı</h2><p id="fen-err-p">Sayfayı yenilemeyi dene. Sorun sürerse Chrome ya da Edge'in güncel sürümünü kullan ve tarayıcı ayarlarında donanım hızlandırmayı aç.</p><div class="fen-detail" id="fen-err-d" hidden></div><div class="fen-row"><button class="fen-btn" id="fen-err-retry" type="button">Yeniden dene</button><a class="fen-link" href="https://github.com/qlupala9p/FenLab-Web/issues" target="_blank" rel="noopener">Hata bildir</a></div></div></div><!--/fen-error--><div id="fen-toast" role="status" aria-live="polite"></div>
+  <body><div id="fen-rotate" role="alert"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><rect width="12" height="18" x="3" y="3" rx="2"/><path d="M21 15a6 6 0 0 1-6 6"/><path d="m17 17-2 4 4 1"/></svg></span><h2>Telefonu yatay çevir</h2><p style="margin:0">Fiola yatay ekranda çalışır. Ekran döndürme kilidi açıksa kapat.</p>
+</div></div><!--/fen-rotate--><div id="fen-error" class="fen-overlay" role="alertdialog" aria-modal="true" aria-labelledby="fen-err-t" aria-describedby="fen-err-p"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M8.5 2h7"/><path d="M12 13v3"/><path d="M12 19h.01"/></svg></span><h2 id="fen-err-t">Fiola açılamadı</h2><p id="fen-err-p">Sayfayı yenilemeyi dene. Sorun sürerse Chrome ya da Edge'in güncel sürümünü kullan ve tarayıcı ayarlarında donanım hızlandırmayı aç.</p><div class="fen-detail" id="fen-err-d" hidden></div><div class="fen-row"><button class="fen-btn" id="fen-err-retry" type="button">Yeniden dene</button><a class="fen-link" href="https://github.com/qlupala9p/FenLab-Web/issues" target="_blank" rel="noopener">Hata bildir</a></div></div></div><!--/fen-error--><div id="fen-toast" role="status" aria-live="polite"></div>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
         <div id="unity-loading-container">
                     <div id="unity-loading-bar">
-            <div id="unity-logo" role="img" aria-label="FenLab"></div>
-            <div id="unity-progress-bar-empty" role="progressbar" aria-label="FenLab yükleniyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="unity-logo" role="img" aria-label="Fiola"></div>
+            <div id="unity-progress-bar-empty" role="progressbar" aria-label="Fiola yükleniyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div id="unity-progress-bar-full"></div>
             </div>
             <div id="fen-load-row"><span>Yükleniyor</span><span id="fen-load-pct">%0</span></div>
@@ -179,7 +179,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">FenLab</div>
+        <div id="unity-build-title">Fiola</div>
       </div>
     </div>
     <script>
@@ -225,9 +225,9 @@
         // explicitly point to the element tree root that is displayed in fullscreen mode.
         fullscreenElementID: "unity-fullscreen-container",
 
-        companyName: "FenLab",
-        productName: "FenLab",
-        productVersion: "1.0.9",
+        companyName: "Fiola",
+        productName: "Fiola",
+        productVersion: "1.1.0",
         showBanner: fenBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);

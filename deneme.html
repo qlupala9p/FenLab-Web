@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FenLab - Deneme Çöz</title>
+<title>Fiola - Deneme Çöz</title>
 <link rel="icon" href="favicon.ico">
 <style>
 :root{--bg:#0f1630;--panel:#141c42;--line:#2a3570;--ink:#fff;--mut:#a9b4dc;--mat:#2f6bff;--fen:#16b364;--tr:#ef3b4f;--sos:#f7861e}
@@ -40,7 +40,7 @@ a{color:#9db0ff}
 </style></head>
 <body>
 <header>
-  <img src="icon-192.png" alt="FenLab">
+  <img src="icon-192.png" alt="Fiola">
   <div><h1>Deneme Çöz</h1><div class="sub">Denemeni yükle, çözemediğin soruyu seç, yapay zekâdan önce ipucu sonra çözüm al.</div></div>
   <div class="chips" id="chips"></div>
   <button class="btn q" id="qbtn" disabled title="Q">Q · Soru seç</button>
@@ -56,7 +56,7 @@ a{color:#9db0ff}
 </main>
 <div id="hint">Soruyu çerçeve içine al · Esc: vazgeç</div>
 <script type="module">
-// The AI server (Tools/ai_worker in the FenLab repo). Empty until it is deployed: the page still works, the buttons explain.
+// The AI server (Tools/ai_worker in the Fiola repo). Empty until it is deployed: the page still works, the buttons explain.
 const WORKER_URL = "";
 const SUBJ = [["mat", "Matematik", "--mat"], ["fen", "Fen", "--fen"], ["tr", "Türkçe", "--tr"], ["sos", "Sosyal", "--sos"]];
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -133,7 +133,7 @@ function addCard(n, s, img, zone) {
 }
 async function ask(card, img, subject, mode, btn) {
   const out = card.querySelector(".ans"); out.style.display = "block";
-  if (!WORKER_URL) { out.textContent = "Yapay zekâ sunucusu henüz kurulmadı. Kurulunca bu düğme ipucu ve çözüm getirecek. (Kurulum: FenLab deposunda Tools/ai_worker/README.md)"; return; }
+  if (!WORKER_URL) { out.textContent = "Yapay zekâ sunucusu henüz kurulmadı. Kurulunca bu düğme ipucu ve çözüm getirecek. (Kurulum: Fiola deposunda Tools/ai_worker/README.md)"; return; }
   btn.disabled = true; const old = btn.textContent; btn.textContent = "Düşünüyor…";
   try {
     const r = await fetch(WORKER_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: img, subject, mode }) });

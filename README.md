@@ -1,4 +1,4 @@
-# FenLab (web / ChromeOS)
+# Fiola (web / ChromeOS)
 
 9-12. sinif fizik, kimya ve biyoloji icin 3B sanal laboratuvar. Tarayicida calisir, kurulum gerekmez.
 
