@@ -1,6 +1,6 @@
 {
-  "name": "FenLab - Fen Laboratuvarı",
-  "short_name": "FenLab",
+  "name": "Fiola - Fen Laboratuvarı",
+  "short_name": "Fiola",
   "description": "9-12. sınıf fizik, kimya ve biyoloji için etkileşimli 3B laboratuvar.",
   "lang": "tr",
   "start_url": "./index.html",
