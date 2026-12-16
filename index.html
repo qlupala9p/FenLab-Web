@@ -17,7 +17,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <style>
       html, body { margin: 0; height: 100%; background: #0f1630; overflow: hidden; }
-      #unity-container, #unity-container.unity-desktop { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; transform: none !important; }
+      #unity-container, #unity-container.unity-desktop { position: fixed !important; left: env(safe-area-inset-left, 0px) !important; top: 0 !important; width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) !important; height: 100% !important; transform: none !important; }
       #unity-fullscreen-container { width: 100% !important; height: 100% !important; }
       #unity-canvas { width: 100% !important; height: 100% !important; background: #0f1630; }
       #unity-footer { display: none !important; }
@@ -159,7 +159,7 @@
       })();
     </script>
   </head>
-  <body><div id="fen-rotate" role="alert"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><rect width="12" height="18" x="3" y="3" rx="2"/><path d="M21 15a6 6 0 0 1-6 6"/><path d="m17 17-2 4 4 1"/></svg></span><h2>Telefonu yatay çevir</h2><p style="margin:0">Fiola yatay ekranda çalışır. Ekran döndürme kilidi açıksa kapat.</p>
+  <body><div id="fen-rotate" role="alert"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><rect width="12" height="18" x="3" y="3" rx="2"/><path d="M21 15a6 6 0 0 1-6 6"/><path d="m17 17-2 4 4 1"/></svg></span><h2>Telefonu yatay çevir</h2><p style="margin:0">Fiola yatay ekranda çalışır. Ekran döndürme kilidi açıksa kapat.</p><p id="fen-a2hs" hidden style="margin:16px 0 0">Tam ekran için: Safari'de Paylaş düğmesine bas, "Ana Ekrana Ekle"yi seç ve Fiola'yı oradan aç. Giriş yapmadıysan ilerlemen orada sıfırdan başlar.</p><script>if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone) document.getElementById("fen-a2hs").hidden = false;</script>
 </div></div><!--/fen-rotate--><div id="fen-error" class="fen-overlay" role="alertdialog" aria-modal="true" aria-labelledby="fen-err-t" aria-describedby="fen-err-p"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M8.5 2h7"/><path d="M12 13v3"/><path d="M12 19h.01"/></svg></span><h2 id="fen-err-t">Fiola açılamadı</h2><p id="fen-err-p">Sayfayı yenilemeyi dene. Sorun sürerse Chrome ya da Edge'in güncel sürümünü kullan ve tarayıcı ayarlarında donanım hızlandırmayı aç.</p><div class="fen-detail" id="fen-err-d" hidden></div><div class="fen-row"><button class="fen-btn" id="fen-err-retry" type="button">Yeniden dene</button><a class="fen-link" href="https://github.com/qlupala9p/FenLab-Web/issues" target="_blank" rel="noopener">Hata bildir</a></div></div></div><!--/fen-error--><div id="fen-toast" role="status" aria-live="polite"></div>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
@@ -227,7 +227,7 @@
 
         companyName: "Fiola",
         productName: "Fiola",
-        productVersion: "1.4.0",
+        productVersion: "1.4.1",
         showBanner: fenBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
