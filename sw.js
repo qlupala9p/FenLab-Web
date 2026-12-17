@@ -1,5 +1,5 @@
 // Fiola service worker: caches the app after the first visit so it also starts offline.
-const CACHE = 'fenlab-v1.4.1';
+const CACHE = 'fenlab-v1.5.0';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   // on an upgrade (an older cache exists) reload open tabs once, so nobody keeps seeing the previous version
