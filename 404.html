@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sayfa bulunamadı | Fiola</title>
+  <meta name="description" content="Aradığın sayfa bulunamadı. Fiola ana sayfasına dönüp laboratuvara devam edebilirsin.">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <meta name="theme-color" content="#0f1630">
+  <style>
+    :root { --bg: #0a1028; --tx: #eef1ff; --tx2: #b9c6ff; --acc: #35d9ff; --mint: #7ef0c0; --go: #188a49; --ease: cubic-bezier(.22,1,.36,1); }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--tx); font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; overflow: hidden; isolation: isolate; position: relative; }
+    body::before, body::after { content: ""; position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; animation: drift 16s ease-in-out infinite alternate; }
+    body::before { width: 60vmax; height: 60vmax; left: -18vmax; top: -22vmax; background: radial-gradient(closest-side, rgba(53,217,255,.36), rgba(53,217,255,0)); }
+    body::after { width: 54vmax; height: 54vmax; right: -16vmax; bottom: -24vmax; background: radial-gradient(closest-side, rgba(126,240,192,.26), rgba(126,240,192,0)); animation-direction: alternate-reverse; animation-duration: 19s; }
+    @keyframes drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(8%,6%,0) scale(1.12); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    .card { width: min(480px, 100%); padding: 44px 36px; border-radius: 30px; text-align: center; animation: rise .7s var(--ease) both;
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.025)), rgba(20,28,74,.86); border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 34px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12); backdrop-filter: blur(18px); }
+    .code { font: 800 96px/1 'Segoe UI', system-ui, sans-serif; letter-spacing: -.03em; background: linear-gradient(90deg, var(--acc), var(--mint)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h1 { margin: 12px 0 10px; font: 600 26px/1.25 'Segoe UI', system-ui, sans-serif; }
+    p { margin: 0 0 28px; font-size: 16px; line-height: 1.55; color: var(--tx2); }
+    a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border-radius: 14px; color: #fff; text-decoration: none; font: 600 17px/1 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(180deg, #25b466 0%, var(--go) 100%); box-shadow: 0 12px 28px rgba(24,138,73,.38), inset 0 1px 0 rgba(255,255,255,.22); transition: transform .2s var(--ease), filter .2s var(--ease); }
+    a.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    a.btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { body::before, body::after, .card { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="icon-192.png" alt="" width="72" height="72" style="border-radius:20px;margin-bottom:6px">
+    <div class="code" aria-hidden="true">404</div>
+    <h1>Bu deney masası boş</h1>
+    <p>Aradığın sayfa taşınmış ya da hiç var olmamış olabilir. Ana sayfaya dönüp laboratuvara devam edebilirsin.</p>
+    <a class="btn" href="index.html">Ana sayfaya dön</a>
+  </main>
+</body>
+</html>
