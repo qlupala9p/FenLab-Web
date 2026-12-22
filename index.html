@@ -115,7 +115,7 @@ html, body { font-family: var(--fen-font); }
 @media (prefers-reduced-motion: reduce) { #unity-progress-bar-full, #fen-load-tip { transition: none; } }
     </style>
     <script id="fenlab-shell-js">
-      window.FEN_VERSION = "1.9.0";
+      window.FEN_VERSION = "1.10.0";
 /* The page around the game: what to do before the download, when it fails, and in the wrong place (portrait, in-app browser).
    Unity's own start is untouched: index.html hands its last step to fenBoot. Unity messages are shown as text, never as HTML. */
 (function () {
@@ -172,18 +172,28 @@ html, body { font-family: var(--fen-font); }
       case 'webgl': return ['3B grafikler açılamadı', 'Fiola 3B çizim için WebGL 2 kullanır. Tarayıcın bunu açamadı. Çoğu zaman nedeni donanım hızlandırmanın kapalı olmasıdır.', accel()];
       case 'old': return ['Tarayıcın eski kalmış', 'Bu sürüm Fiola\'yı çalıştıramıyor. Chrome, Edge, Firefox ya da Safari\'nin güncel sürümüyle aç.', ios || android ? accel() : ['Tarayıcını güncelle.', 'Tarayıcıyı kapatıp Fiola\'yı yeniden aç.']];
       case 'memory': return ['Cihazın belleği yetmedi', 'Fiola için ayrılan boş bellek bitti.', ['Diğer sekmeleri ve uygulamaları kapat.', 'Yeniden dene düğmesine bas.', 'Sürerse Fiola\'yı bilgisayarda aç.']];
-      case 'network': return navigator.onLine === false ? ['İnternet bağlantısı yok', 'Fiola\'nın dosyaları inemedi. Bağlantın gelince yeniden dene.', null]
+      case 'network': return navigator.onLine === false ? ['İnternet bağlantısı yok', 'Fiola\'nın dosyaları inemedi. Bağlantın gelince kendiliğinden yeniden denenecek.', null]
         : ['Dosyalar inemedi', 'Bağlantı yarıda kesilmiş ya da ağın dosyaları engellemiş olabilir.', ['İnternet bağlantını kontrol et.', 'Yeniden dene düğmesine bas.', 'Okul ağındaysan başka bir ağla dene.']];
       case 'lost': return ['Grafik bağlantısı koptu', 'Cihaz ekran kartını başka bir iş için geri aldı. Oyun geri gelmezse sayfayı yenile.', null];
       case 'crash': return ['Fiola durdu', 'Beklenmeyen bir hata oyunu durdurdu. Yeniden dene düğmesi oyunu tekrar açar.', null];
     }
     return ['Fiola açılamadı', 'Yeniden dene düğmesine bas. Sorun sürerse bize bildir.', null];
   }
+  // a download that broke off is tried again on its own, twice; the count lives in this tab, so without sessionStorage there is no retry and no loop
+  function tries(v) { try { if (v === undefined) return +sessionStorage.getItem('fiola-deneme') || 0; if (v) sessionStorage.setItem('fiola-deneme', v); else sessionStorage.removeItem('fiola-deneme'); return tries() === v; } catch (e) { return v === undefined ? 9 : false; } }
+  function again() {
+    var n = tries(); if (started || n >= 2 || navigator.onLine === false || !tries(n + 1)) return false;
+    if (window.fenLoadStop) fenLoadStop();
+    $('fen-load-st').textContent = 'Bağlantı koptu, yeniden deneniyor'; $('fen-load-eta').textContent = (n + 2) + '. deneme başlıyor.';
+    setTimeout(function () { location.reload(); }, n ? 5000 : 2000); return true;
+  }
   window.fenShowError = function (msg, k) {
     if (failed) return; failed = true;
     msg = String(msg && msg.message || msg || 'Bilinmeyen hata'); k = k || kind(msg);
     // a file that never arrived shows up later as an unrelated script error; Unity writes the real reason only to the console
     if ((!k || k === 'crash') && !started && window.fenLoadCut && fenLoadCut()) k = 'network';
+    if (k === 'network' && again()) { console.warn('[Fiola] ' + msg); return; }
+    if (k === 'network' && navigator.onLine === false) window.addEventListener('online', function () { location.reload(); });   // the card says "when your connection is back"
     var t = text(k), ol = $('fen-err-steps'), img = $('fen-err-img');
     $('fen-err-t').textContent = t[0]; $('fen-err-p').textContent = t[1];
     ol.textContent = ''; ol.hidden = !t[2]; (t[2] || []).forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
@@ -212,7 +222,7 @@ html, body { font-family: var(--fen-font); }
     if (k === 'memory' || k === 'crash') fenShowError(err, k); else toast('Beklenmeyen bir hata oldu. Fiola takılırsa sayfayı yenile.', 10000);
     return true;
   };
-  window.fenStarted = function () { if (started) return; started = true; $('fen-tip').hidden = true; if (window.fenLoadStop) fenLoadStop(); };
+  window.fenStarted = function () { if (started) return; started = true; tries(0); $('fen-tip').hidden = true; if (window.fenLoadStop) fenLoadStop(); };
 
   // ---- small dismissible note under the loading screen
   function tip(key, s) {
@@ -266,7 +276,7 @@ html, body { font-family: var(--fen-font); }
 
   // ---- called right after the dialogs' HTML
   window.fenShellReady = function () {
-    $('fen-err-retry').onclick = function () { location.reload(); };
+    $('fen-err-retry').onclick = function () { tries(0); location.reload(); };
     if (ios && !alone && !inApp) $('fen-a2hs-note').hidden = false;
     var el = document.documentElement;
     if (el.requestFullscreen && screen.orientation && screen.orientation.lock) {
@@ -447,9 +457,9 @@ html, body { font-family: var(--fen-font); }
       var loaderUrl = buildUrl + "/WebGL.loader.js?v=46e9d667b2";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data?v=3feb9c41a7",
+        dataUrl: buildUrl + "/WebGL.data?v=cbb4f163bf",
         frameworkUrl: buildUrl + "/WebGL.framework.js?v=be3a93462f",
-        codeUrl: buildUrl + "/WebGL.wasm?v=75f056ce45",
+        codeUrl: buildUrl + "/WebGL.wasm?v=ce2e67f67b",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -459,7 +469,7 @@ html, body { font-family: var(--fen-font); }
 
         companyName: "Fiola",
         productName: "Fiola",
-        productVersion: "1.9.0",
+        productVersion: "1.10.0",
         showBanner: fenBanner,
         errorHandler: fenRuntimeError,
         // errorHandler: function(err, url, line) {
