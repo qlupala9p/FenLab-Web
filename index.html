@@ -6,7 +6,19 @@
     <title>Fiola</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="9-12. sınıflar için fizik, kimya ve biyoloji laboratuvarı: deney yap, sesli dersleri izle, test çöz. Tarayıcıda açılır, kurulum gerekmez.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fiola">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:title" content="Fiola - Fen Laboratuvarı">
+    <meta property="og:description" content="9-12. sınıflar için fizik, kimya ve biyoloji laboratuvarı: deney yap, sesli dersleri izle, test çöz. Tarayıcıda açılır, kurulum gerekmez.">
+    <meta property="og:url" content="https://qlupala9p.github.io/FenLab-Web/">
+    <meta property="og:image" content="https://qlupala9p.github.io/FenLab-Web/img/onizleme.jpg">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="540">
+    <meta property="og:image:alt" content="Fiola'nın 9. sınıf kimya haritası">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#0f1630">
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -16,75 +28,298 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <style>
-      html, body { margin: 0; height: 100%; background: #0f1630; overflow: hidden; }
+      html, body { margin: 0; overscroll-behavior: none; height: 100%; background: #0f1630; overflow: hidden; }
       #unity-container, #unity-container.unity-desktop { position: fixed !important; left: env(safe-area-inset-left, 0px) !important; top: 0 !important; width: calc(100% - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) !important; height: 100% !important; transform: none !important; }
       #unity-fullscreen-container { width: 100% !important; height: 100% !important; }
-      #unity-canvas { width: 100% !important; height: 100% !important; background: #0f1630; }
+      #unity-canvas { touch-action: none; width: 100% !important; height: 100% !important; background: #0f1630; }
       #unity-footer { display: none !important; }
     </style>
-      <style id="fenlab-nav-guard">html, body, #unity-canvas { overscroll-behavior: none; touch-action: none; }</style>
-    <script>
+    <style id="fenlab-shell">
+/* Tokens and components of the page around the game. login.html uses the same file. One accent: the logo's cyan. */
+:root { --fen-bg: #0f1630; --fen-card: #141c4a; --fen-raised: #1c2660; --fen-tx: #eef1ff; --fen-tx2: #c3ceff; --fen-mut: #a3aee2;
+  --fen-line: rgba(238,241,255,.14); --fen-edge: #6f7dbd; --fen-acc: #35d9ff; --fen-acc-h: #6fe5ff; --fen-on-acc: #0f1630; --fen-ease: cubic-bezier(.23,1,.32,1);
+  --fen-font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color-scheme: dark; }
+html, body { font-family: var(--fen-font); }
+::selection { background: rgba(53,217,255,.35); color: #fff; }
+.fen-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.fen-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; box-sizing: border-box; padding: 0 20px; border-radius: 12px; border: 0;
+  font: 600 17px/1.2 var(--fen-font); color: var(--fen-on-acc); background: var(--fen-acc); cursor: pointer; text-decoration: none; transition: background-color .15s ease, transform .14s var(--fen-ease); }
+.fen-btn:active { transform: scale(.97); }
+.fen-btn[disabled] { opacity: .6; cursor: progress; }
+.fen-btn[hidden] { display: none; }
+.fen-btn.alt { background: var(--fen-raised); color: var(--fen-tx); box-shadow: inset 0 0 0 1px var(--fen-edge); }
+.fen-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box; background: none; border: 0; padding: 8px 12px; font: 400 16px var(--fen-font); color: var(--fen-tx2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .fen-btn:hover { background: var(--fen-acc-h); } .fen-btn.alt:hover { background: #24307a; } .fen-link:hover { color: #fff; } }
+.fen-btn:focus-visible, .fen-link:focus-visible, .fen-card a:focus-visible, .fen-card summary:focus-visible { outline: 2px solid var(--fen-tx); outline-offset: 3px; border-radius: 12px; }
+.fen-card { box-sizing: border-box; width: min(480px, 100%); margin: auto; padding: 28px; border-radius: 20px; background: var(--fen-card); border: 1px solid var(--fen-line);
+  box-shadow: 0 24px 64px rgba(0,0,0,.45); color: var(--fen-tx); font-family: var(--fen-font); text-align: center; }
+.fen-card:focus { outline: none; }
+.fen-card h2 { margin: 0 0 8px; font: 600 24px/1.25 var(--fen-font); }
+.fen-card p { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: var(--fen-tx2); }
+.fen-card .fen-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.fen-card .fen-row[hidden] { display: none; }
+.fen-card .fen-small { margin: 16px 0 0; font-size: 14px; }
+.fen-card .fen-small a { color: var(--fen-tx2); text-underline-offset: 3px; }
+.fen-mark { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 16px; border-radius: 14px; background: var(--fen-raised); color: var(--fen-acc); }
+.fen-mark .fen-ico { width: 24px; height: 24px; }
+.fen-overlay { position: fixed; inset: 0; z-index: 99999; display: flex; box-sizing: border-box; padding: 16px; overflow: auto; background: rgba(5,8,25,.78); animation: fenFade .2s var(--fen-ease) both; }
+.fen-overlay .fen-card { animation: fenRiseIn .25s var(--fen-ease) both; }
+.fen-overlay[hidden] { display: none; }
+@keyframes fenFade { from { opacity: 0 } } @keyframes fenRiseIn { from { opacity: 0; transform: translateY(8px) } }
+
+/* error card: what happened, what to do, technical text folded, what Fiola is */
+#fen-error, #fen-inapp { background: var(--fen-bg); }
+#fen-err-steps { margin: 0 0 20px; padding: 14px 16px 14px 36px; border-radius: 12px; background: rgba(0,0,0,.22); text-align: left; font-size: 16px; line-height: 1.5; color: var(--fen-tx); }
+#fen-err-steps li + li { margin-top: 6px; }
+#fen-err-steps[hidden] { display: none; }
+#fen-err-more { margin: 8px 0 0; text-align: left; }
+#fen-err-more summary { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 16px; color: var(--fen-tx2); list-style: none; }
+#fen-err-more summary::-webkit-details-marker { display: none; }
+#fen-err-more summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(-45deg); transition: transform .15s var(--fen-ease); }
+#fen-err-more[open] summary::before { transform: rotate(45deg); }
+#fen-err-d { padding: 12px; border-radius: 10px; background: rgba(0,0,0,.25); font: 14px/1.45 ui-monospace, Consolas, monospace; color: var(--fen-tx2); overflow-wrap: anywhere; max-height: 140px; overflow: auto; user-select: text; }
+#fen-err-about { margin: 12px 0 0; padding: 20px 0 0; border-top: 1px solid var(--fen-line); text-align: left; }
+#fen-err-about h3 { margin: 0 0 6px; font: 600 18px/1.3 var(--fen-font); }
+#fen-err-about p { margin: 0 0 8px; }
+#fen-err-about img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; margin: 0 0 14px; border-radius: 12px; border: 1px solid var(--fen-line); box-sizing: border-box; }
+#fen-err-about img[hidden] { display: none; }
+#fen-err-about .fen-row { justify-content: flex-start; margin-left: -12px; }
+
+#fen-rotate { display: none; }
+@media (orientation: portrait) and (max-width: 900px) { #fen-rotate { display: flex; z-index: 99998; background: var(--fen-bg); } }
+#fen-a2hs-note { margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid var(--fen-line); }
+
+#fen-toast { position: fixed; left: 50%; top: 16px; z-index: 100000; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; width: min(520px, calc(100vw - 32px)); pointer-events: none; }
+#fen-toast div, #fen-tip { padding: 12px 16px; border-radius: 12px; background: var(--fen-card); border: 1px solid var(--fen-edge); box-shadow: 0 12px 32px rgba(0,0,0,.4); color: var(--fen-tx); font: 16px/1.4 var(--fen-font); animation: fenRiseIn .2s var(--fen-ease) both; }
+#fen-tip { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 99996; box-sizing: border-box; width: min(620px, calc(100vw - 24px)); display: flex; align-items: center; gap: 12px; font-size: 15px; }
+#fen-tip[hidden] { display: none; }
+#fen-tip p { margin: 0; flex: 1; }
+#fen-tip .fen-btn { min-height: 44px; font-size: 16px; flex: none; }
+@media (max-height: 480px) { .fen-card { padding: 20px; } .fen-mark { display: none; } }
+@media (min-width: 740px) {
+  #fen-error .fen-card { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; width: min(920px, 100%); }
+  #fen-err-about { margin: 0; padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--fen-line); }
+}
+@media (prefers-reduced-motion: reduce) { .fen-overlay, .fen-overlay .fen-card, #fen-toast div, #fen-tip { animation: none; } .fen-btn, #fen-err-more summary::before { transition: none; } }
+#unity-loading-container { display: block; background: radial-gradient(ellipse at 50% 40%, #1a2560 0%, var(--fen-bg) 70%); overflow: hidden; z-index: 5; }
+#unity-loading-bar { width: min(420px, 82vw); text-align: center; font-family: var(--fen-font); }
+#unity-logo { width: min(220px, 32vh, 48vw); height: min(230px, 33vh, 50vw); margin: 0 auto; }
+#unity-progress-bar-empty { width: 100%; height: 10px; margin: 24px 0 0; border-radius: 5px; background: rgba(238,241,255,.16); background-image: none; overflow: hidden; }
+/* Unity writes the width; we draw the fill with a transform so the browser never re-lays out while loading */
+#unity-progress-bar-full { width: 100% !important; height: 100%; margin: 0; border-radius: 5px; background: var(--fen-acc); transform-origin: 0 50%; transform: scaleX(var(--fen-p, 0)); transition: transform .3s linear; }
+#fen-load-row { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 16px; color: var(--fen-tx); text-align: left; }
+#fen-load-pct { font-variant-numeric: tabular-nums; }
+#fen-load-eta { min-height: 22px; margin-top: 4px; font-size: 15px; line-height: 22px; color: var(--fen-tx2); text-align: left; }
+#fen-load-tip { margin-top: 20px; min-height: 48px; font-size: 16px; line-height: 1.5; color: var(--fen-tx2); transition: opacity .25s ease; }
+@media (max-height: 420px) { #unity-progress-bar-empty { margin-top: 12px; } #fen-load-tip { margin-top: 10px; } }
+@media (prefers-reduced-motion: reduce) { #unity-progress-bar-full, #fen-load-tip { transition: none; } }
+    </style>
+    <script id="fenlab-shell-js">
+      window.FEN_VERSION = "1.9.0";
+/* The page around the game: what to do before the download, when it fails, and in the wrong place (portrait, in-app browser).
+   Unity's own start is untouched: index.html hands its last step to fenBoot. Unity messages are shown as text, never as HTML. */
+(function () {
+  var ua = navigator.userAgent, started = false, failed = false;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
+  var alone = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  function $(id) { return document.getElementById(id); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+  // ---- which dialog is open: the rest of the page takes no focus, the dialog's first action does
+  var last = null;
+  function topDialog() {
+    var rot = $('fen-rotate');
+    return !$('fen-error').hidden ? $('fen-error') : !$('fen-inapp').hidden ? $('fen-inapp') : getComputedStyle(rot).display !== 'none' ? rot : null;
+  }
+  function sync() {
+    var d = topDialog(), game = $('unity-container'); if (d === last) return; last = d;
+    if (game) game.inert = !!d;
+    ['fen-error', 'fen-inapp', 'fen-rotate', 'fen-tip'].forEach(function (id) { $(id).inert = !!d && $(id) !== d; });
+    var f = d && Array.prototype.filter.call(d.querySelectorAll('.fen-btn'), function (b) { return b.offsetParent; })[0];
+    if (d) (f || d.querySelector('.fen-card')).focus({ preventScroll: true });
+    else if ($('unity-canvas')) $('unity-canvas').focus({ preventScroll: true });
+  }
+
+  // ---- WebGL: Unity 6 needs WebGL 2
+  function gl() {
+    if (!window.WebGL2RenderingContext) return 'old';
+    var c = document.createElement('canvas').getContext('webgl2'); if (!c) return 'webgl';
+    var i = c.getExtension('WEBGL_debug_renderer_info'), n = i ? String(c.getParameter(i.UNMASKED_RENDERER_WEBGL)) : '', x = c.getExtension('WEBGL_lose_context');
+    if (x) x.loseContext();
+    return /swiftshader|llvmpipe|software|basic render/i.test(n) ? 'soft' : '';
+  }
+
+  // ---- errors: one plain sentence and steps for the kinds we know
+  function kind(m) {   // file names contain "WebGL" and memory messages mention it, so the WebGL test asks for "support"
+    if (/out of memory|allocate|array buffer length|typed array length|enlarge memory|\bOOM\b/i.test(m)) return 'memory';
+    if (/support WebAssembly/i.test(m)) return 'old';
+    if (/support (WebGL|graphics API)|WebGL ?2? (is )?not supported/i.test(m)) return gl() === 'old' ? 'old' : 'webgl';
+    if (/context lost/i.test(m)) return 'lost';
+    if (/Failed to (fetch|download|load|parse)|NetworkError|Load failed|Unable to (load|parse)|net::|corrupt/i.test(m) || (!started && navigator.onLine === false)) return 'network';
+    if (/RuntimeError|abort\(|unreachable|out of bounds/i.test(m)) return 'crash';
+    return '';
+  }
+  function accel() {
+    if (ios) return ['iPhone ya da iPad\'ini son sürüme güncelle.', 'Safari\'yi kapatıp yeniden aç.'];
+    if (android) return ['Google Play\'den Chrome\'u güncelle.', 'Telefonu yeniden başlat ve Fiola\'yı Chrome\'da aç.'];
+    if (/Firefox\//.test(ua)) return ['Firefox\'ta Ayarlar > Genel > Performans bölümünü aç.', 'Donanım hızlandırma seçeneğini işaretle.', 'Firefox\'u kapatıp yeniden aç.'];
+    if (/Macintosh/.test(ua) && !/Chrome\//.test(ua)) return ['macOS ve Safari\'yi güncelle.', 'Olmazsa Fiola\'yı Chrome ya da Edge\'de aç.'];
+    var edge = /Edg\//.test(ua);
+    return ['Adres çubuğuna ' + (edge ? 'edge' : 'chrome') + '://settings/system yaz ve Enter\'a bas.', 'Grafik (donanım) hızlandırma seçeneğini aç.', (edge ? 'Edge\'i' : 'Chrome\'u') + ' kapatıp yeniden aç.', 'Olmazsa ekran kartı sürücüsünü güncelle ya da başka bir tarayıcı dene.'];
+  }
+  function text(k) {
+    switch (k) {
+      case 'webgl': return ['3B grafikler açılamadı', 'Fiola 3B çizim için WebGL 2 kullanır. Tarayıcın bunu açamadı. Çoğu zaman nedeni donanım hızlandırmanın kapalı olmasıdır.', accel()];
+      case 'old': return ['Tarayıcın eski kalmış', 'Bu sürüm Fiola\'yı çalıştıramıyor. Chrome, Edge, Firefox ya da Safari\'nin güncel sürümüyle aç.', ios || android ? accel() : ['Tarayıcını güncelle.', 'Tarayıcıyı kapatıp Fiola\'yı yeniden aç.']];
+      case 'memory': return ['Cihazın belleği yetmedi', 'Fiola için ayrılan boş bellek bitti.', ['Diğer sekmeleri ve uygulamaları kapat.', 'Yeniden dene düğmesine bas.', 'Sürerse Fiola\'yı bilgisayarda aç.']];
+      case 'network': return navigator.onLine === false ? ['İnternet bağlantısı yok', 'Fiola\'nın dosyaları inemedi. Bağlantın gelince yeniden dene.', null]
+        : ['Dosyalar inemedi', 'Bağlantı yarıda kesilmiş ya da ağın dosyaları engellemiş olabilir.', ['İnternet bağlantını kontrol et.', 'Yeniden dene düğmesine bas.', 'Okul ağındaysan başka bir ağla dene.']];
+      case 'lost': return ['Grafik bağlantısı koptu', 'Cihaz ekran kartını başka bir iş için geri aldı. Oyun geri gelmezse sayfayı yenile.', null];
+      case 'crash': return ['Fiola durdu', 'Beklenmeyen bir hata oyunu durdurdu. Yeniden dene düğmesi oyunu tekrar açar.', null];
+    }
+    return ['Fiola açılamadı', 'Yeniden dene düğmesine bas. Sorun sürerse bize bildir.', null];
+  }
+  window.fenShowError = function (msg, k) {
+    if (failed) return; failed = true;
+    msg = String(msg && msg.message || msg || 'Bilinmeyen hata'); k = k || kind(msg);
+    // a file that never arrived shows up later as an unrelated script error; Unity writes the real reason only to the console
+    if ((!k || k === 'crash') && !started && window.fenLoadCut && fenLoadCut()) k = 'network';
+    var t = text(k), ol = $('fen-err-steps'), img = $('fen-err-img');
+    $('fen-err-t').textContent = t[0]; $('fen-err-p').textContent = t[1];
+    ol.textContent = ''; ol.hidden = !t[2]; (t[2] || []).forEach(function (s) { var li = document.createElement('li'); li.textContent = s; ol.appendChild(li); });
+    $('fen-err-d').textContent = msg;
+    var info = ['Hata: ' + msg.slice(0, 900), 'Tür: ' + (k || 'bilinmiyor'), 'Sürüm: ' + window.FEN_VERSION, 'Tarayıcı: ' + ua,
+      'Ekran: ' + screen.width + 'x' + screen.height + ', pencere ' + innerWidth + 'x' + innerHeight + ', oran ' + (window.devicePixelRatio || 1)].join('\n');
+    $('fen-err-report').href = 'https://github.com/qlupala9p/FenLab-Web/issues/new?title=' + encodeURIComponent('Hata: ' + t[0]) + '&body=' + encodeURIComponent(info + '\n\nNe yaparken oldu:\n');
+    img.onload = function () { img.hidden = false; }; img.src = 'img/onizleme.jpg';   // only fetched when the card opens
+    var lc = $('unity-loading-container'); if (lc) lc.style.display = 'none';
+    if (window.fenLoadStop) fenLoadStop();
+    $('fen-tip').hidden = true; $('fen-error').hidden = false; sync();
+  };
+  function toast(s, ms) {
+    var div = document.createElement('div'); div.textContent = s; $('fen-toast').appendChild(div); setTimeout(function () { div.remove(); }, ms);
+  }
+  // Unity reports failed downloads only through the banner (its promise never ends then), so before the start a known error opens the card.
+  window.fenBanner = function (msg, type) {
+    msg = String(msg).replace(/<[^>]*>/g, ''); var k = kind(msg);
+    if (type === 'error' && ((!started && k) || k === 'memory' || k === 'crash')) { fenShowError(msg, k); return; }
+    console.warn('[Fiola] ' + msg);
+    toast(k ? text(k)[0] + '. ' + text(k)[1] : 'Beklenmeyen bir uyarı geldi. Fiola takılırsa sayfayı yenile.', type === 'error' ? 10000 : 6000);
+  };
+  // in place of Unity's English alert(); true = handled
+  window.fenRuntimeError = function (err) {
+    err = String(err); console.error('[Fiola] ' + err); var k = kind(err);
+    if (k === 'memory' || k === 'crash') fenShowError(err, k); else toast('Beklenmeyen bir hata oldu. Fiola takılırsa sayfayı yenile.', 10000);
+    return true;
+  };
+  window.fenStarted = function () { if (started) return; started = true; $('fen-tip').hidden = true; if (window.fenLoadStop) fenLoadStop(); };
+
+  // ---- small dismissible note under the loading screen
+  function tip(key, s) {
+    var b = $('fen-tip'); if (store(key) || failed || !b.hidden) return;
+    b.querySelector('p').textContent = s; b.hidden = false;
+    b.querySelector('button').onclick = function () { store(key, '1'); b.hidden = true; };
+  }
+
+  // ---- in-app browsers (WhatsApp, Instagram...): Google sign-in and full screen may fail there, so ask before the big download
+  var inApp = !alone && (/FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Twitter|TikTok|musical_ly|Bytedance|Snapchat|Pinterest|LinkedInApp|Telegram/i.test(ua) || /; wv\)/.test(ua) || (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua)));
+  function askInApp(next) {
+    var name = (/WhatsApp|Instagram|TikTok|Twitter|Snapchat|Telegram|Pinterest/i.exec(ua) || [/FBA|FB_/.test(ua) ? 'Facebook' : ''])[0], url = location.href.split('#')[0], open = $('fen-in-open'), copy = $('fen-in-copy');
+    $('fen-in-p').textContent = (name ? name + ' uygulamasının' : 'Bu uygulamanın') + ' içindeki tarayıcıda Google ile giriş ve tam ekran çalışmayabilir. '
+      + (android ? 'Chrome gibi bir tarayıcıda daha iyi çalışır.' : 'Menüden tarayıcıda açmayı seç ya da bağlantıyı kopyalayıp Safari\'ye yapıştır.');
+    open.hidden = !android; copy.className = android ? 'fen-btn alt' : 'fen-btn';
+    open.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=' + location.protocol.replace(':', '') + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+    copy.onclick = function () {
+      function ok() { copy.textContent = 'Kopyalandı'; toast('Bağlantı kopyalandı. Tarayıcına yapıştır.', 5000); }
+      function old() { var i = document.createElement('input'); i.value = url; copy.parentNode.appendChild(i); i.select(); var done = document.execCommand('copy'); i.remove(); if (done) ok(); else toast(url, 15000); }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, old); else old();
+    };
+    $('fen-in-go').onclick = function () { $('fen-inapp').hidden = true; sync(); next(); };
+    $('fen-inapp').hidden = false; sync();
+  }
+
+  // ---- service worker first (at most 0.8 s), so that the first visit's download is also kept for the next one
+  function worker(next) {
+    var gone = false; function go() { if (!gone) { gone = true; next(); } }
+    if (!('serviceWorker' in navigator)) return go();
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(function (e) { console.warn('[Fiola] service worker: ' + e); go(); });
+    if (navigator.serviceWorker.controller) return go();
+    navigator.serviceWorker.addEventListener('controllerchange', go); setTimeout(go, 800);
+  }
+  window.fenCacheControl = function (dataUrl) {
+    // with the worker on, Unity keeps no second copy of the big data file; without it Unity's own cache works as before
+    function sw() { return 'serviceWorker' in navigator && !!navigator.serviceWorker.controller; }
+    if (sw() && window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf('UnityCache_') === 0) caches.delete(k); }); }).catch(function () {});
+    return function (url) { return !sw() && (url === dataUrl || /\.bundle/.test(url)) ? 'must-revalidate' : 'no-store'; };
+  };
+  window.fenBoot = function (start) {
+    var g = gl();
+    if (g === 'old' || g === 'webgl') { fenShowError(g === 'old' ? 'WebGL2RenderingContext is not defined' : 'canvas.getContext("webgl2") returned null', g); return; }
+    function run() {
+      if (g === 'soft') tip('fiola-yavas', 'Donanım hızlandırma kapalı görünüyor, Fiola yavaş çalışabilir. Tarayıcının sistem ayarlarından açabilirsin.');
+      else if (ios && !alone && !inApp) tip('fiola-ana-ekran', 'Fiola\'yı uygulama gibi açmak istersen Paylaş\'a, sonra Ana Ekrana Ekle\'ye dokun. İlerlemen orada da görünsün diye önce Google ile giriş yap.');
+      if (window.fenLoadStart) fenLoadStart();
+      worker(start);
+    }
+    if (inApp) askInApp(run); else run();
+  };
+
+  // ---- called right after the dialogs' HTML
+  window.fenShellReady = function () {
+    $('fen-err-retry').onclick = function () { location.reload(); };
+    if (ios && !alone && !inApp) $('fen-a2hs-note').hidden = false;
+    var el = document.documentElement;
+    if (el.requestFullscreen && screen.orientation && screen.orientation.lock) {
+      $('fen-rot-row').hidden = false;
+      $('fen-rot-go').onclick = function () { el.requestFullscreen().then(function () { return screen.orientation.lock('landscape'); }).catch(function () { toast('Bu tarayıcı ekranı kendisi çeviremiyor. Telefonu elinle çevir.', 6000); }); };
+    }
+    var mq = matchMedia('(orientation: portrait) and (max-width: 900px)');
+    if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+    window.addEventListener('DOMContentLoaded', sync);
+  };
+})();
+/* Loading screen. Fed only by Unity's progress callback: 0 to 0.9 is the download, the rest is the engine starting. */
+(function () {
+  var tips = ["Hata yapmaktan korkma, sonucunu gör.", "Kimya Laboratuvarı'nda arama çubuğuna beher ya da su yaz.", "Google ile giriş yaparsan ilerlemen buluta kaydedilir.", "Soru çöz ve görev yap, XP ile avatarına yeni kıyafetler al.", "Takıldığın yerde Gojo'ya sor.", "Tab tuşu fareyle etrafa bakmayı açıp kapatır."];
+  var ti = Math.floor(Math.random() * tips.length), t0 = 0, p0 = -1, p = 0, moved = 0, shown = "";
+  function $(id) { return document.getElementById(id); }
+  function set(id, s) { var e = $(id); if (e && e.textContent !== s) e.textContent = s; }
+  function showTip() { var e = $("fen-load-tip"); if (!e) return; e.style.opacity = 0; setTimeout(function () { e.textContent = tips[ti++ % tips.length]; e.style.opacity = 1; }, 250); }
+  function eta(now) {
+    if (p >= 0.9) return "Birkaç saniye sürer.";
+    if (now - moved > 12000) return "Bağlantın yavaş, indirme sürüyor.";
+    var done = p - p0, sec = (now - t0) / 1000;
+    if (p0 < 0 || sec < 1.5 || done < 0.03) return "İlk açılış uzun sürer, sonrakiler kısalır.";
+    var left = sec * (0.9 - p) / done;
+    if (left > 90) return "Yaklaşık " + Math.round(left / 60) + " dakika kaldı";
+    return left < 6 ? "Birkaç saniye kaldı" : "Yaklaşık " + Math.ceil(left / 5) * 5 + " saniye kaldı";
+  }
+  function paint() {
+    var st = p <= 0 ? "Bağlanıyor" : p < 0.9 ? "Dosyalar iniyor" : "Laboratuvar hazırlanıyor", bar = $("unity-progress-bar-empty");
+    set("fen-load-st", st); set("fen-load-eta", eta(performance.now())); set("fen-load-pct", "%" + Math.round(p * 100));
+    if (bar) { bar.setAttribute("aria-valuenow", Math.round(p * 100)); if (st !== shown) { shown = st; bar.setAttribute("aria-valuetext", st); } }
+  }
+  window.fenLoadPct = function (v) {
+    var now = performance.now(); if (p0 < 0 && v > 0) { p0 = v; t0 = now; }
+    if (v > p) moved = now;
+    p = Math.max(p, v);
+    var f = $("unity-progress-bar-full"); if (f) f.style.setProperty("--fen-p", p);
+    paint();
+  };
+  window.fenLoadCut = function () { return p < 0.89; };   // the download had not ended
+  window.fenLoadStart = function () {
+    moved = performance.now(); paint(); showTip();
+    var a = setInterval(paint, 1000), b = setInterval(showTip, 6000);   // long enough to read a whole tip
+    window.fenLoadStop = function () { clearInterval(a); clearInterval(b); };
+  };
+})();
+    </script>
+      <script>
       /* fenlab-nav-guard */
       history.pushState({ fenlab: 1 }, '', location.href);
       window.addEventListener('popstate', function () { history.pushState({ fenlab: 1 }, '', location.href); });
       window.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.preventDefault(); }, { passive: false });
       window.addEventListener('keydown', function (e) { if (e.key === 'Backspace' && !/input|textarea/i.test((e.target || {}).tagName || '')) e.preventDefault(); });
-    </script>
-      <style id="fenlab-shell">
-      :root { --fen-bg: #0f1630; --fen-card: #141c4a; --fen-raised: #1c2660; --fen-tx: #eef1ff; --fen-tx2: #b9c6ff; --fen-mut: #8e9bd6;
-        --fen-line: rgba(238,241,255,.12); --fen-acc: #35d9ff; --fen-go: #188a49; --fen-go-h: #1d9d54; --fen-ease: cubic-bezier(.22,1,.36,1);
-        --fen-font: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; color-scheme: dark; }
-      ::selection { background: rgba(53,217,255,.35); color: #fff; }
-      .fen-ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-      .fen-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0;
-        font: 600 17px/1 var(--fen-font); color: #fff; background: var(--fen-go); cursor: pointer; text-decoration: none; transition: background-color .15s var(--fen-ease), transform .1s var(--fen-ease); }
-      .fen-btn:hover { background: var(--fen-go-h); } .fen-btn:active { transform: scale(.98); }
-      .fen-btn[disabled] { opacity: .6; cursor: progress; }
-      .fen-btn.alt { background: var(--fen-raised); color: var(--fen-tx); box-shadow: inset 0 0 0 1px var(--fen-line); } .fen-btn.alt:hover { background: #24307a; }
-      .fen-link { background: none; border: 0; padding: 8px; font: 400 15px var(--fen-font); color: var(--fen-tx2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-      .fen-link:hover { color: var(--fen-tx); }
-      .fen-btn:focus-visible, .fen-link:focus-visible { outline: 2px solid var(--fen-acc); outline-offset: 3px; }
-      .fen-card { width: min(440px, calc(100vw - 32px)); padding: 32px; border-radius: 20px; background: var(--fen-card); border: 1px solid var(--fen-line);
-        box-shadow: 0 24px 64px rgba(0,0,0,.45); color: var(--fen-tx); font-family: var(--fen-font); text-align: center; }
-      .fen-card h2 { margin: 0 0 8px; font: 600 24px/1.25 var(--fen-font); }
-      .fen-card p { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: var(--fen-tx2); }
-      .fen-card .fen-row { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-      .fen-card .fen-small { margin: 16px 0 0; font-size: 14px; }
-      .fen-card .fen-small a { color: var(--fen-tx2); text-underline-offset: 3px; }
-      .fen-card .fen-detail { margin: 0 0 24px; padding: 12px; border-radius: 10px; background: rgba(0,0,0,.25); font: 13px/1.45 ui-monospace, Consolas, monospace; color: var(--fen-mut); text-align: left; overflow-wrap: anywhere; max-height: 120px; overflow: auto; }
-      .fen-mark { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 16px; border-radius: 14px; background: var(--fen-raised); color: var(--fen-acc); }
-      .fen-mark .fen-ico { width: 24px; height: 24px; }
-      .fen-overlay { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(5,8,25,.78); animation: fenFade .2s var(--fen-ease) both; }
-      .fen-overlay .fen-card { animation: fenRiseIn .25s var(--fen-ease) both; }
-      @keyframes fenFade { from { opacity: 0 } } @keyframes fenRiseIn { from { opacity: 0; transform: translateY(8px) } }
-      #fen-rotate { display: none; }
-      @media (orientation: portrait) and (max-width: 900px) { #fen-rotate { display: flex; position: fixed; inset: 0; z-index: 99998; align-items: center; justify-content: center; padding: 24px; background: var(--fen-bg); } }
-      #fen-error { display: none; } #fen-error.on { display: flex; }
-      #fen-toast { position: fixed; left: 50%; top: 16px; z-index: 99997; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; width: min(520px, calc(100vw - 32px)); pointer-events: none; }
-      #fen-toast div { padding: 12px 16px; border-radius: 12px; background: var(--fen-card); border: 1px solid var(--fen-line); box-shadow: 0 12px 32px rgba(0,0,0,.4); color: var(--fen-tx); font: 15px/1.4 var(--fen-font); animation: fenRiseIn .2s var(--fen-ease) both; }
-      @media (prefers-reduced-motion: reduce) { .fen-overlay, .fen-overlay .fen-card, #fen-toast div { animation: none; } }
-    </style>
-    <script id="fenlab-shell-js">
-      /* fatal errors get a panel with a retry; warnings a short toast. Unity messages are shown as text, never as HTML. */
-      window.fenShowError = function (msg) {
-        var e = document.getElementById('fen-error'); if (!e) { alert(msg); return; }
-        var d = document.getElementById('fen-err-d');
-        if (msg) { d.textContent = String(msg); d.hidden = false; }
-        var lc = document.getElementById('unity-loading-container'); if (lc) lc.style.display = 'none';
-        e.classList.add('on'); document.getElementById('fen-err-retry').focus();
-      };
-      window.fenBanner = function (msg, type) {
-        // Unity also reports non-fatal script errors here while the game keeps running, so these stay a toast;
-        // only a failed start (the createUnityInstance catch) opens the error panel.
-        var t = document.getElementById('fen-toast'); if (!t) return;
-        var div = document.createElement('div'); div.textContent = String(msg).replace(/<[^>]*>/g, ''); t.appendChild(div);
-        setTimeout(function () { div.remove(); }, type === 'error' ? 10000 : 6000);
-      };
-      window.addEventListener('DOMContentLoaded', function () {
-        var r = document.getElementById('fen-err-retry'); if (r) r.onclick = function () { location.reload(); };
-        var c = document.createElement('canvas');
-        if (!(c.getContext('webgl2') || c.getContext('webgl'))) fenShowError('Bu tarayıcı ya da cihaz WebGL desteklemiyor.');
-      });
     </script>
       <script type="module" id="fenlab-auth">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -128,49 +363,46 @@
         };
       };
     </script>
-      <style id="fenlab-loader">
-      #unity-loading-container { display: block; background: radial-gradient(ellipse at 50% 40%, #1a2560 0%, var(--fen-bg) 70%); overflow: hidden; z-index: 5; }
-      #unity-loading-bar { width: min(400px, 82vw); text-align: center; font-family: var(--fen-font); }
-      #unity-logo { width: min(220px, 32vh, 48vw); height: min(230px, 33vh, 50vw); margin: 0 auto; }
-      #unity-progress-bar-empty { width: 100%; height: 8px; margin: 28px 0 0; border-radius: 4px; background: rgba(238,241,255,.12); background-image: none; overflow: hidden; }
-      /* Unity writes the width; we draw the fill with a transform so the browser never re-lays out while loading */
-      #unity-progress-bar-full { width: 100% !important; height: 100%; margin: 0; border-radius: 4px; background: var(--fen-acc); transform-origin: 0 50%; transform: scaleX(var(--fen-p, 0)); transition: transform .3s var(--fen-ease); }
-      #fen-load-row { display: flex; justify-content: space-between; margin-top: 12px; font-size: 15px; color: var(--fen-tx2); }
-      #fen-load-pct { font-variant-numeric: tabular-nums; color: var(--fen-tx); }
-      #fen-load-tip { margin-top: 24px; min-height: 48px; font-size: 16px; line-height: 1.5; color: var(--fen-tx2); transition: opacity .35s var(--fen-ease); }
-      @media (prefers-reduced-motion: reduce) { #unity-progress-bar-full, #fen-load-tip { transition: none; } }
-    </style>
-      <script id="fenlab-loader-js">
-      (function () {
-        var tips = ["Hata yapmaktan korkma, sonucunu gör.", "Kimya Laboratuvarı'nda arama çubuğuna beher ya da su yaz.", "Google ile giriş yaparsan ilerlemen buluta kaydedilir.", "Konu Anlatımı'nda sınav tarihlerini ve üniteleri filtreleyebilirsin.", "Soru çöz ve görev yap, XP ile avatarına yeni kıyafetler al.", "Tab tuşu fareyle etrafa bakmayı açıp kapatır.", "İlk açılış birkaç saniye sürebilir, sonraki açılışlar daha hızlıdır."];
-        var tipEl, pctEl, bar, fill, ti = Math.floor(Math.random() * tips.length);
-        function showTip() { if (!tipEl) return; tipEl.style.opacity = 0; setTimeout(function () { tipEl.textContent = tips[ti++ % tips.length]; tipEl.style.opacity = 1; }, 350); }
-        window.fenLoadPct = function (p) {
-          var n = Math.round(p * 100);
-          if (pctEl) pctEl.textContent = "%" + n;
-          if (bar) bar.setAttribute("aria-valuenow", n);
-          if (fill) fill.style.setProperty("--fen-p", p);
-        };
-        window.addEventListener("DOMContentLoaded", function () {
-          tipEl = document.getElementById("fen-load-tip"); pctEl = document.getElementById("fen-load-pct");
-          bar = document.getElementById("unity-progress-bar-empty"); fill = document.getElementById("unity-progress-bar-full");
-          showTip(); setInterval(showTip, 5500); // long enough to read a whole tip
-        });
-      })();
-    </script>
   </head>
-  <body><div id="fen-rotate" role="alert"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><rect width="12" height="18" x="3" y="3" rx="2"/><path d="M21 15a6 6 0 0 1-6 6"/><path d="m17 17-2 4 4 1"/></svg></span><h2>Telefonu yatay çevir</h2><p style="margin:0">Fiola yatay ekranda çalışır. Ekran döndürme kilidi açıksa kapat.</p><p id="fen-a2hs" hidden style="margin:16px 0 0">Tam ekran için: Safari'de Paylaş düğmesine bas, "Ana Ekrana Ekle"yi seç ve Fiola'yı oradan aç. Giriş yapmadıysan ilerlemen orada sıfırdan başlar.</p><script>if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone) document.getElementById("fen-a2hs").hidden = false;</script>
-</div></div><!--/fen-rotate--><div id="fen-error" class="fen-overlay" role="alertdialog" aria-modal="true" aria-labelledby="fen-err-t" aria-describedby="fen-err-p"><div class="fen-card"><span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M8.5 2h7"/><path d="M12 13v3"/><path d="M12 19h.01"/></svg></span><h2 id="fen-err-t">Fiola açılamadı</h2><p id="fen-err-p">Sayfayı yenilemeyi dene. Sorun sürerse Chrome ya da Edge'in güncel sürümünü kullan ve tarayıcı ayarlarında donanım hızlandırmayı aç.</p><div class="fen-detail" id="fen-err-d" hidden></div><div class="fen-row"><button class="fen-btn" id="fen-err-retry" type="button">Yeniden dene</button><a class="fen-link" href="https://github.com/qlupala9p/FenLab-Web/issues" target="_blank" rel="noopener">Hata bildir</a></div></div></div><!--/fen-error--><div id="fen-toast" role="status" aria-live="polite"></div>
+  <body>
+<div id="fen-rotate" class="fen-overlay" role="dialog" aria-modal="true" aria-labelledby="fen-rot-t" aria-describedby="fen-rot-p"><div class="fen-card" tabindex="-1">
+<span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><rect width="12" height="18" x="3" y="3" rx="2"/><path d="M21 15a6 6 0 0 1-6 6"/><path d="m17 17-2 4 4 1"/></svg></span>
+<h2 id="fen-rot-t">Telefonu yatay çevir</h2><p id="fen-rot-p" style="margin:0">Fiola yatay ekranda çalışır. Ekran dönmüyorsa telefonun döndürme kilidini kapat.</p>
+<div class="fen-row" id="fen-rot-row" style="margin-top:20px" hidden><button class="fen-btn" id="fen-rot-go" type="button">Tam ekran aç ve çevir</button></div>
+<p id="fen-a2hs-note" hidden>İstersen Fiola'yı uygulama gibi açabilirsin: Safari'de Paylaş'a, sonra Ana Ekrana Ekle'ye dokun. İlerlemen orada da görünsün diye önce Google ile giriş yap.</p>
+</div></div>
+<div id="fen-inapp" class="fen-overlay" role="dialog" aria-modal="true" aria-labelledby="fen-in-t" aria-describedby="fen-in-p" hidden><div class="fen-card" tabindex="-1">
+<span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+<h2 id="fen-in-t">Fiola'yı tarayıcıda aç</h2><p id="fen-in-p"></p>
+<div class="fen-row"><a class="fen-btn" id="fen-in-open" href="#">Tarayıcıda aç</a><button class="fen-btn" id="fen-in-copy" type="button">Bağlantıyı kopyala</button><button class="fen-link" id="fen-in-go" type="button">Yine de burada devam et</button></div>
+</div></div>
+<div id="fen-error" class="fen-overlay" role="alertdialog" aria-modal="true" aria-labelledby="fen-err-t" aria-describedby="fen-err-p" hidden><div class="fen-card" tabindex="-1">
+<div>
+<span class="fen-mark" aria-hidden="true"><svg class="fen-ico" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M8.5 2h7"/><path d="M12 13v3"/><path d="M12 19h.01"/></svg></span>
+<h2 id="fen-err-t">Fiola açılamadı</h2><p id="fen-err-p">Sayfayı yenilemeyi dene.</p>
+<ol id="fen-err-steps" hidden></ol>
+<div class="fen-row"><button class="fen-btn" id="fen-err-retry" type="button">Yeniden dene</button><a class="fen-link" id="fen-err-report" href="https://github.com/qlupala9p/FenLab-Web/issues" target="_blank" rel="noopener">Hata bildir</a></div>
+<details id="fen-err-more"><summary>Teknik detay</summary><div id="fen-err-d"></div></details>
+</div>
+<section id="fen-err-about"><img id="fen-err-img" alt="Fiola'nın 9. sınıf kimya haritası" width="960" height="540" hidden>
+<h3>Fiola nedir?</h3><p>9-12. sınıflar için fizik, kimya ve biyoloji laboratuvarı. Deney yapar, sesli dersleri izler ve test çözersin.</p>
+<p style="margin:0">Bu sayfalar oyun açılmasa da çalışır:</p>
+<div class="fen-row"><a class="fen-link" href="denemeler.html">Deneme sınavları</a><a class="fen-link" href="kilavuz.html">Resimli kılavuz</a></div></section>
+</div></div>
+<div id="fen-tip" role="region" aria-label="İpucu" hidden><p></p><button class="fen-btn alt" type="button">Tamam</button></div>
+<div id="fen-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>fenShellReady();</script>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
         <div id="unity-loading-container">
-                    <div id="unity-loading-bar">
+          <div id="unity-loading-bar">
             <div id="unity-logo" role="img" aria-label="Fiola"></div>
             <div id="unity-progress-bar-empty" role="progressbar" aria-label="Fiola yükleniyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div id="unity-progress-bar-full"></div>
             </div>
-            <div id="fen-load-row"><span>Yükleniyor</span><span id="fen-load-pct">%0</span></div>
+            <div id="fen-load-row"><span id="fen-load-st">Bağlanıyor</span><span id="fen-load-pct">%0</span></div>
+            <div id="fen-load-eta"></div>
             <div id="fen-load-tip"></div>
           </div>
         </div>
@@ -212,12 +444,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL.loader.js";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=46e9d667b2";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data",
-        frameworkUrl: buildUrl + "/WebGL.framework.js",
-        codeUrl: buildUrl + "/WebGL.wasm",
+        dataUrl: buildUrl + "/WebGL.data?v=3feb9c41a7",
+        frameworkUrl: buildUrl + "/WebGL.framework.js?v=be3a93462f",
+        codeUrl: buildUrl + "/WebGL.wasm?v=75f056ce45",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -227,8 +459,9 @@
 
         companyName: "Fiola",
         productName: "Fiola",
-        productVersion: "1.8.2",
+        productVersion: "1.9.0",
         showBanner: fenBanner,
+        errorHandler: fenRuntimeError,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
         //    // Return 'true' if you handled this error and don't want Unity
@@ -258,7 +491,7 @@
 
         var meta = document.createElement('meta');
         meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
@@ -285,9 +518,9 @@
         createUnityInstance(canvas, config, (progress) => {
           if (progress < 1) {
             loadingContainer.style.display = "block";
-            progressBarFull.style.width = 100 * progress + "%"; if (window.fenLoadPct) fenLoadPct(progress);
+            progressBarFull.style.width = 100 * progress + "%"; fenLoadPct(progress);
           } else {
-            loadingContainer.style.display = "none";
+            loadingContainer.style.display = "none"; fenStarted();
           }
         }).then((unityInstance) => {
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
@@ -299,20 +532,10 @@
               });
             };
 
-      document.body.appendChild(script);
+      script.onerror = () => fenShowError("Failed to load " + loaderUrl);
+      // checks first (WebGL, in-app browser, service worker), then Unity's own start
+      fenBoot(() => { config.cacheControl = fenCacheControl(new URL(config.dataUrl, document.baseURI).href); document.body.appendChild(script); });
 
-    </script>
-      <script>
-      if ('serviceWorker' in navigator) {
-        // offline caching only for desktop / ChromeOS; phones and tablets always load online and drop any old cache
-        var fenMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
-        if (fenMobile) {
-          navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()));
-          if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k)));
-        } else {
-          window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
-        }
-      }
     </script>
   </body>
 </html>
