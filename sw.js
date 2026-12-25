@@ -1,8 +1,8 @@
-// Fiola service worker, version 1.13.0.
+// Fiola service worker, version 1.14.0.
 // Pages and small files: network first, the kept copy only when offline. The big Unity files carry ?v=<content hash>, so a kept
 // copy can never be old: cache first, on phones too. A file that did not change between versions is not downloaded again.
 const CACHE = 'fiola-1';
-const BUILD = ["Build/WebGL.loader.js?v=3a06fb16c4", "Build/WebGL.framework.js?v=be3a93462f", "Build/WebGL.wasm?v=38b5f32574", "Build/WebGL.data?v=754f426bb4"];
+const BUILD = ["Build/WebGL.loader.js?v=62caf27ee3", "Build/WebGL.framework.js?v=be3a93462f", "Build/WebGL.wasm?v=42212e2c08", "Build/WebGL.data?v=541345c237"];
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {
   const keys = await caches.keys(), old = keys.filter(k => k.startsWith('fenlab-') || (k.startsWith('fiola-') && k !== CACHE));

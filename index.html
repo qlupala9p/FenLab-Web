@@ -115,7 +115,7 @@ html, body { font-family: var(--fen-font); }
 @media (prefers-reduced-motion: reduce) { #unity-progress-bar-full, #fen-load-tip { transition: none; } }
     </style>
     <script id="fenlab-shell-js">
-      window.FEN_VERSION = "1.13.0";
+      window.FEN_VERSION = "1.14.0";
 /* The page around the game: what to do before the download, when it fails, and in the wrong place (portrait, in-app browser).
    Unity's own start is untouched: index.html hands its last step to fenBoot. Unity messages are shown as text, never as HTML. */
 (function () {
@@ -454,12 +454,12 @@ html, body { font-family: var(--fen-font); }
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebGL.loader.js?v=3a06fb16c4";
+      var loaderUrl = buildUrl + "/WebGL.loader.js?v=62caf27ee3";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebGL.data?v=754f426bb4",
+        dataUrl: buildUrl + "/WebGL.data?v=541345c237",
         frameworkUrl: buildUrl + "/WebGL.framework.js?v=be3a93462f",
-        codeUrl: buildUrl + "/WebGL.wasm?v=38b5f32574",
+        codeUrl: buildUrl + "/WebGL.wasm?v=42212e2c08",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -469,7 +469,7 @@ html, body { font-family: var(--fen-font); }
 
         companyName: "Fiola",
         productName: "Fiola",
-        productVersion: "1.13.0",
+        productVersion: "1.14.0",
         showBanner: fenBanner,
         errorHandler: fenRuntimeError,
         // errorHandler: function(err, url, line) {
