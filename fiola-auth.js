@@ -18,6 +18,7 @@ const TEXT = {
   'auth/email-already-in-use': 'Bu e-posta ile bir hesap var. Giriş yap ya da "Şifremi unuttum" ile yeni şifre belirle. Google ile açtıysan "Google ile devam et" düğmesini kullan.',
   'auth/invalid-email': 'E-posta adresini kontrol et. Örnek: ad@ornek.com',
   'auth/too-many-requests': 'Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar dene.',
+  'auth/too-many-mails': 'Kısa sürede çok fazla e-posta istendi. Gelen kutuna bak ya da 1 saat sonra tekrar dene.',
   'auth/quota-exceeded': 'Bugün gönderilebilecek e-posta sayısı doldu. Yarın tekrar dene.',
   'auth/network-request-failed': 'İnternete bağlanılamadı. Bağlantını kontrol edip tekrar dene.',
   'auth/user-disabled': 'Bu hesap kapatılmış.',
@@ -154,8 +155,15 @@ const G = [['#4285F4', 'M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.
 const BOXES = [[/^(gmail|googlemail)\./, 'Gmail', 'https://mail.google.com/'], [/^(outlook|hotmail|live|msn)\./, 'Outlook', 'https://outlook.live.com/mail/'], [/^(yahoo|ymail)\./, 'Yahoo Mail', 'https://mail.yahoo.com/'], [/^(icloud|me|mac)\.com$/, 'iCloud Mail', 'https://www.icloud.com/mail']];
 const inbox = m => { const b = BOXES.find(x => x[0].test((m.split('@')[1] || '').toLowerCase())); return b ? el('a', { className: 'fen-btn alt', href: b[2], target: '_blank', rel: 'noopener noreferrer' }, b[1] + ' kutunu aç') : null; };
 const mailOk = m => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
-/** The mail's link leads back to Fiola; if this address is not on Firebase's list yet, the mail still goes out without the way back. */
-async function mail(fn) { try { await fn({ url: HOME }); } catch (e) { if (/continue-uri/.test((e && e.code) || '')) await fn(); else throw e; } }
+/** Our own server sends the mail, because only its link can open hesap.html. If it cannot (not set up, no answer), Firebase sends one that opens Firebase's page;
+ * that link leads back to Fiola, or goes out without the way back when this address is not on Firebase's list yet. */
+async function mail(body, token, fn) {
+  let r = null; const stopper = new AbortController(), t = setTimeout(() => stopper.abort(), 10000);
+  try { r = await fetch('https://fiolalab.vercel.app/api/mail', { method: 'POST', signal: stopper.signal, headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(body) }); } catch (e) { r = null; } finally { clearTimeout(t); }
+  if (r && r.ok) return; if (r && r.status === 429) throw { code: 'auth/too-many-mails' };
+  try { await fn({ url: HOME }); } catch (e) { if (/continue-uri/.test((e && e.code) || '')) await fn(); else throw e; }
+}
+const mailVerify = async u => mail({ type: 'verify' }, await u.getIdToken(), x => sendEmailVerification(u, x));
 
 /** The sign-in screens. done({idToken, refreshToken, uid, email, name}) is called once, only with a Google or a verified e-mail account. */
 export function signInFlow(root, { done, cancel, legal }) {
@@ -197,14 +205,14 @@ export function signInFlow(root, { done, cancel, legal }) {
         email = m.i.value.trim(); if (!mailOk(email)) stop(TEXT['auth/invalid-email'], m.i);
         const bad = passwordProblem(p.i.value, email); if (bad) stop(bad, p.i); if (p.i.value !== q.i.value) stop('İki şifre aynı değil.', q.i);
         const r = await createUserWithEmailAndPassword(auth, email, p.i.value); let sent = true;
-        try { await mail(x => sendEmailVerification(r.user, x)); } catch (e) { sent = false; }
+        try { await mailVerify(r.user); } catch (e) { sent = false; }
         go(() => verify(r.user, sent));
       },
     });
   }
 
   function verify(u, sent) {
-    let wait = sent ? 60 : 0; const again = link('Bağlantıyı tekrar gönder', () => s.run(async () => { await mail(x => sendEmailVerification(u, x)); wait = 60; s.tell('Yeni bağlantı gönderildi.', true); }, again));
+    let wait = sent ? 60 : 0; const again = link('Bağlantıyı tekrar gönder', () => s.run(async () => { await mailVerify(u); wait = 60; s.tell('Yeni bağlantı gönderildi.', true); }, again));
     const check = async loud => { if (!alive) return; await u.reload(); if (u.emailVerified) await finish(u); else if (loud) stop('E-postan henüz doğrulanmadı. Gelen kutundaki bağlantıya bas.'); };
     const s = screen(root, {
       title: 'E-postanı doğrula', text: [el('b', {}, u.email), sent ? ' adresine bir bağlantı gönderdik. Bağlantıya bas, sonra bu sayfaya dön. Gelmediyse istenmeyen posta klasörüne bak.' : ' adresi henüz doğrulanmadı. Gelen bağlantıya bas ya da yeni bağlantı iste.'],
@@ -223,7 +231,7 @@ export function signInFlow(root, { done, cancel, legal }) {
       after: [ask('Şifreni hatırladın mı?', link('Girişe dön', () => go(() => login(-1)))), foot()],
       send: async () => {
         email = m.i.value.trim(); if (!mailOk(email)) stop(TEXT['auth/invalid-email'], m.i);
-        try { await mail(x => sendPasswordResetEmail(auth, email, x)); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; }   // the same answer either way: nobody learns who has an account
+        try { await mail({ type: 'reset', email }, '', x => sendPasswordResetEmail(auth, email, x)); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; }   // the same answer either way: nobody learns who has an account
         go(() => screen(root, { title: 'E-postana bak', text: [el('b', {}, email), ' kayıtlıysa birazdan bir bağlantı gelir. Bağlantıya basıp yeni şifreni belirle, sonra buradan giriş yap. İlerlemen silinmez.'], button: 'Girişe dön', send: async () => login(-1), after: [inbox(email)] }));
       },
     });
